@@ -3,6 +3,8 @@
 Trang review content Hyper Inkers gửi KH duyệt (GitHub Pages).
 Mục lục: https://longdz1204.github.io/hi-content-review/
 
+> **Team content: đọc [HUONG-DAN.md](HUONG-DAN.md)** — làm bằng AI + trang web GitHub, không cần code. Prompt cho AI: [PROMPT-AI.md](PROMPT-AI.md).
+
 Mỗi bài là 1 thư mục `<slug>/`. Bạn chỉ viết **`<slug>/content.md`**. Trang `index.html` do máy dựng, đúng style web thật.
 Demo giao diện site nằm ở repo khác (`demo-hyper-home`), không đặt bài review ở đó.
 
