@@ -1,5 +1,15 @@
 /* CSS theme local (theme/hyperinkers/assets/css/hi-wp.css) CHƯA lên live, chép cho bản review 17/12/2026.
    build.py nạp file này sau hi-full.css ở mọi trang. Khi theme đã deploy và sync_from_live.py kéo hi-full.css mới: xoá khối tương ứng ở đây. */
+/* Gallery mosaic cao đều (desktop + mobile) */
+.article-content .hi-gallery--mosaic .gallery-item:first-child .gallery-icon{aspect-ratio:auto;height:100%}
+/* Ô lớn cao bằng cột phải. Trừ 34px chỉ khi ảnh có chú thích riêng (figcaption dưới ô nhỏ); bài dùng 1 dòng caption chung dưới gallery
+   thì trừ 34px làm ô lớn hụt đáy so với cột phải (B.Long 17/12 "đang lỗi ko đều", bài tattoo size). */
+.article-content .hi-gallery--mosaic:has(.gallery-caption) .gallery-item:first-child .gallery-icon{height:calc(100% - 34px)}
+@media(max-width:640px){
+  /* Mobile lướt ngang: ô đầu mosaic cùng khung 4:5 như các ô sau (trước để 4:3 → ô đầu thấp hơn, băng trượt lệch, B.Long 17/12) */
+  .article-content .hi-gallery--mosaic .gallery-item:first-child .gallery-icon{aspect-ratio:4/5;height:auto}
+  .article-content .hi-gallery--mosaic:has(.gallery-caption) .gallery-item:first-child .gallery-icon{height:auto}
+}
 /* Tiêu đề toggle là H3 (FAQ, khối trong thân bài, How We Rate): nhỏ hơn H3 thân bài, cỡ câu hỏi FAQ trang dịch vụ (--fs-faq-sat, hi-ds.css).
    B.Long 16/12/2026 "FAQ đang to quá" + 17/12 "toggle h3 cần chỉnh nhỏ lại". Bỏ luật cũ chỉ bắt H2 id tận cùng "FAQ":
    bài tattoo size có id Tattoo_Size_FAQs nên trượt, toggle H3 ngoài FAQ cũng to bằng H3 thân bài. Thẻ vẫn là h3. */
