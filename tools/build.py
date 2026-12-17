@@ -13,7 +13,7 @@ HTML của từng khối chép theo code theme (inc/post-shortcodes.php, blog.ph
 Dòng nào không nhận ra thì DỪNG và báo số dòng, không đoán.
 """
 import html as H
-import json, pathlib, re, subprocess, sys, time, unicodedata
+import hashlib, json, pathlib, re, subprocess, sys, time, unicodedata
 from urllib.parse import quote, urlparse, parse_qs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -597,7 +597,12 @@ def build(slug):
     if '<!--' in body or '-->' in body:
         stop('còn ghi chú <!-- chưa đóng')
     parts = json.loads((TPL / 'parts.json').read_text(encoding='utf-8'))
-    v = str(int((TPL / 'page.html').stat().st_mtime))
+    # chống cache theo NỘI DUNG khuôn + assets (không theo giờ sửa file: máy GitHub khác máy local → commit thừa)
+    hsh = hashlib.sha1((TPL / 'page.html').read_bytes())
+    for f in sorted((ROOT / 'assets').rglob('*')):
+        if f.is_file():
+            hsh.update(f.read_bytes())
+    v = hsh.hexdigest()[:10]
     ctx = {'root': '../', 'v': v, 'icons': f'../assets/_foundation/hi-icons.svg?v={v}', 'media': Media(d)}
     lines = [(offset + k + 1, x) for k, x in enumerate(body.split('\n'))]
     try:
