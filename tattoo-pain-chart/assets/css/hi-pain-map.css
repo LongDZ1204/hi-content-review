@@ -1,0 +1,107 @@
+/* Pain map: theme chép từ round-03/06-assets/mockup/pain-map.css (16/12/2026). Sửa ở bản mockup rồi chép lại. */
+/* Pain map (centerpiece S2). Port từ demo (onpage-design/mockup/2026-12-15_blog-tattoo-pain-chart/demo.css), cố định:
+   style refined, ảnh SVG, chấm + nút Front/Back mọi màn, thẻ bên phải (SPEC §8 §10, B.Long 15–16/12); bấm vùng ra thẻ = B.Long 16/12 "Demo + bấm trên thân";
+   bảng gập sau 1 nút = B.Long 16/12 "Gập sau 1 nút". Bỏ bảng "Phương án demo".
+   Chỉ có hiệu lực khi JS đã dựng .pmap; tắt JS thì bảng giữ kiểu bảng/thẻ mobile của theme.
+   Selector mở bằng ".article-content .pmap" để thắng luật p/ul/li/table/button của theme. */
+.article-content .pmap{
+  --pm-low:#14B4C4;--pm-mod:#FCB444;--pm-high:#F46C3C;--pm-sev:#D42434;
+  --pm-low-ink:#0A6873;--pm-mod-ink:#8A5A00;--pm-high-ink:#A8401A;--pm-sev-ink:#A8172A;
+  margin:28px 0;padding:22px;border:1px solid var(--paper-line);border-radius:14px;background:var(--paper-card,#fff)}
+.article-content .pmap .pmap-low{--c:var(--pm-low);--ink:var(--pm-low-ink)}
+.article-content .pmap .pmap-mod{--c:var(--pm-mod);--ink:var(--pm-mod-ink)}
+.article-content .pmap .pmap-high{--c:var(--pm-high);--ink:var(--pm-high-ink)}
+.article-content .pmap .pmap-sev{--c:var(--pm-sev);--ink:var(--pm-sev-ink)}
+.article-content .pmap p{margin:0}
+.article-content .pmap .pmap-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Ô tìm + chip */
+.article-content .pmap .pmap-tools{display:grid;gap:12px;margin-bottom:16px}
+.article-content .pmap .pmap-search{display:block;margin:0}
+.article-content .pmap .pmap-search input{width:100%;min-height:48px;font:inherit;padding:12px 14px;border:1px solid var(--paper-line);border-radius:10px;background:var(--paper-page,#fff);color:var(--paper-ink)}
+.article-content .pmap .pmap-search input:focus-visible{outline:2px solid var(--paper-orange,var(--orange));outline-offset:1px}
+.article-content .pmap .pmap-chips{display:flex;gap:8px;flex-wrap:wrap}
+.article-content .pmap .pmap-chip{font:inherit;font-size:.9rem;min-height:40px;padding:7px 14px;border:1px solid var(--paper-line);border-radius:999px;background:var(--paper-page,#fff);color:var(--paper-body);cursor:pointer}
+.article-content .pmap .pmap-chip[aria-pressed="true"]{background:var(--paper-orange,var(--orange));border-color:var(--paper-orange,var(--orange));color:#fff}
+.article-content .pmap .pmap-nomatch{color:var(--paper-muted);font-size:.95rem}
+
+/* Hình + thẻ: 1 hình bên trái (cao tối đa 74vh / 720px), thẻ bên phải ghim mép trên (SPEC §8) */
+.article-content .pmap .pmap-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+.article-content .pmap .pmap-fig{margin:0;padding:12px 10px;border-radius:12px;background:#E4E1D5;text-align:center}
+.article-content .pmap .pmap-side{display:inline-flex;margin:0 auto 10px;border:1px solid var(--paper-line);border-radius:999px;overflow:hidden;background:var(--paper-page,#fff)}
+.article-content .pmap .pmap-side button{font:inherit;font-weight:700;font-size:.95rem;min-width:96px;min-height:40px;padding:8px 22px;border:0;border-radius:0;background:transparent;color:var(--paper-body);cursor:pointer}
+.article-content .pmap .pmap-side button[aria-pressed="true"]{background:var(--paper-ink);color:#fff}
+.article-content .pmap .pmap-side button:focus-visible{outline:2px solid var(--paper-orange,var(--orange));outline-offset:-3px}
+.article-content .pmap .pmap-box{position:relative;height:min(74vh,720px);aspect-ratio:195/420;max-width:100%;margin:0 auto}
+.article-content .pmap .pmap-box svg{position:absolute;inset:0;display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
+.article-content .pmap .pmap-sil{fill:transparent;cursor:pointer}
+.article-content .pmap .pmap-pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;min-height:0;border-radius:50%;border:2px solid #fff;background:var(--c);color:#11110F;font:800 12px/22px system-ui,sans-serif;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s}
+.article-content .pmap .pmap-pin.pmap-sev{color:#fff}
+.article-content .pmap[data-side="f"] .pmap-pin[data-side="b"],.article-content .pmap[data-side="b"] .pmap-pin[data-side="f"]{display:none}
+.article-content .pmap .pmap-pin:hover,.article-content .pmap .pmap-pin:focus-visible{transform:translate(-50%,-50%) scale(1.18);z-index:3;outline:none}
+.article-content .pmap .pmap-pin.is-on{transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 0 3px var(--paper-ink),0 2px 8px rgba(0,0,0,.4);z-index:4}
+.article-content .pmap .pmap-pin::after{content:attr(data-area);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;padding:3px 8px;border-radius:6px;background:var(--paper-ink);color:#fff;font:600 11px/1.3 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .12s}
+.article-content .pmap .pmap-pin:hover::after,.article-content .pmap .pmap-pin:focus-visible::after,.article-content .pmap .pmap-pin.is-on::after{opacity:1}
+.article-content .pmap.is-filtering .pmap-pin.is-dim{opacity:.18}
+/* Vòng đánh dấu chỗ vừa bấm trên thân (vùng không có chấm ở mặt này, vd gáy, sau đùi) */
+.article-content .pmap .pmap-tap{position:absolute;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--paper-ink);box-shadow:0 0 0 2px #fff;pointer-events:none;z-index:2}
+
+/* Thẻ kết quả */
+.article-content .pmap .pmap-card{position:sticky;top:96px;padding:18px;border-radius:12px;background:var(--paper-soft);min-height:120px}
+.article-content .pmap .pmap-card p{margin:0 0 8px}
+.article-content .pmap .pmap-card-empty{color:var(--paper-muted)}
+.article-content .pmap .pmap-card-name{font-weight:700;font-size:1.15rem;color:var(--paper-ink)}
+.article-content .pmap .pmap-badge{display:inline-block;min-width:2.2em;padding:2px 8px;border-radius:6px;background:var(--c);color:#111;font-weight:700;text-align:center}
+.article-content .pmap .pmap-badge.pmap-sev{color:#fff}
+.article-content .pmap .pmap-card-link{font-weight:600;color:var(--paper-ink);text-decoration:underline}
+.article-content .pmap .pmap-close{display:none;position:absolute;right:8px;top:8px;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--paper-soft);font:700 18px/32px sans-serif;color:var(--paper-ink);cursor:pointer}
+.article-content .pmap .pmap-picks-lab{font-size:.85rem;color:var(--paper-muted)}
+.article-content .pmap .pmap-matches{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.article-content .pmap .pmap-matches > li{margin:0;padding:0}
+.article-content .pmap .pmap-matches > li::before,.article-content .pmap .pmap-matches > li::marker{content:none;display:none}
+.article-content .pmap .pmap-match{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;font:inherit;text-align:left;padding:8px 10px;border:1px solid var(--paper-line);border-radius:10px;background:var(--paper-card,#fff);color:var(--paper-ink);cursor:pointer}
+.article-content .pmap .pmap-match:hover{border-color:var(--paper-ink)}
+
+/* Thang 1–10 (SPEC §10: thay chú thích chấm màu) */
+.article-content .pmap .pmap-scale{max-width:520px;margin:18px auto 14px}
+.article-content .pmap .pmap-scale-bar{display:flex;gap:3px}
+.article-content .pmap .pmap-scale-bar span{flex:1;height:26px;display:grid;place-items:center;background:var(--c);color:#11110F;font:800 12px/1 system-ui,sans-serif;border-radius:4px}
+.article-content .pmap .pmap-scale-bar span.pmap-sev{color:#fff}
+.article-content .pmap .pmap-scale-lab{display:flex;gap:3px;margin-top:6px;font-size:.8rem;color:var(--paper-muted);text-align:center}
+
+/* Bảng: gập sau nút "View all 30 areas as a table" (B.Long 16/12); nhóm đau thành nhãn màu */
+.article-content .pmap .pmap-tablebox{margin-top:16px}
+.article-content .pmap .pmap-tablebox > p{margin:0 0 10px}
+.article-content .pmap .table-scroll{margin:0;border:0}
+.article-content .pmap table.pmap-table{width:100%;border-collapse:collapse;font-size:.95rem;margin:0}
+.article-content .pmap table.pmap-table th,.article-content .pmap table.pmap-table td{padding:9px 10px;border:0;border-bottom:1px solid var(--paper-line);text-align:left;vertical-align:top;background:none}
+.article-content .pmap table.pmap-table thead th{font-size:.85rem;color:var(--paper-muted);font-weight:600}
+.article-content .pmap table.pmap-table tbody td:first-child{font-weight:600;color:var(--paper-ink)}
+.article-content .pmap table.pmap-table td:nth-child(2){white-space:nowrap;font-weight:700}
+.article-content .pmap table.pmap-table tbody tr{cursor:pointer}
+.article-content .pmap table.pmap-table tbody tr:hover,.article-content .pmap table.pmap-table tbody tr.is-on{background:var(--paper-soft)}
+.article-content .pmap .pmap-dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;background:var(--c)}
+.article-content .pmap .pmap-cat{display:inline-block;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--ink);font-weight:600;font-size:.88rem;white-space:nowrap}
+.article-content .pmap:not(.is-all):not(.is-filtering) .pmap-tablebox{display:none}
+.article-content .pmap.is-filtering tr.is-out{display:none}
+.article-content .pmap.is-filtering .pmap-more{display:none}
+.article-content .pmap .pmap-more{display:block;margin:4px auto 0;font:inherit;font-weight:600;min-height:40px;padding:10px 16px;border:1px solid var(--paper-ink);border-radius:999px;background:transparent;color:var(--paper-ink);cursor:pointer}
+
+/* Link "See why" nhảy tới toggle S3 */
+.article-content details.hi-toggle.pmap-flash{background:var(--paper-soft);transition:background .3s}
+
+@media (max-width:899px){
+  .article-content .pmap{padding:14px}
+  .article-content .pmap .pmap-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .article-content .pmap .pmap-chip{flex:0 0 auto}
+  .article-content .pmap .pmap-stage{grid-template-columns:1fr;gap:10px}
+  .article-content .pmap .pmap-fig{padding:8px}
+  .article-content .pmap .pmap-box{height:min(66vh,560px)}
+  .article-content .pmap .pmap-pin{width:24px;height:24px;font-size:12px;line-height:20px}
+  .article-content .pmap .pmap-card{position:static;min-height:0}
+  .article-content .pmap .pmap-card.is-sheet{position:fixed;left:8px;right:8px;bottom:8px;top:auto;z-index:10000;box-shadow:0 -6px 24px rgba(0,0,0,.18);background:var(--paper-card,#fff);border:1px solid var(--paper-line);padding:14px 44px 14px 14px}
+  .article-content .pmap .pmap-card.is-sheet .pmap-close{display:block}
+  .article-content .pmap .pmap-picks{display:none}
+  .article-content .pmap table.pmap-table th:nth-child(3),.article-content .pmap table.pmap-table td:nth-child(3){display:none}
+}
+@media (prefers-reduced-motion:reduce){.article-content .pmap .pmap-pin,.article-content .pmap .pmap-pin::after{transition:none}}
