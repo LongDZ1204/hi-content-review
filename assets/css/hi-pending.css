@@ -37,17 +37,22 @@
 .article-content .hi-rvb .rv-pc-media img{margin:0;border-radius:0;max-width:none}
 .article-content .hi-rvb .rv-srclink{background:rgba(255,255,255,.06);border-color:#3A3732;text-decoration:none}
 .article-content .hi-rvb .hi-rvb-foot{display:flex;align-items:center;gap:16px;margin-top:16px}
-.article-content .hi-rvb-foot .rv-nav{display:flex;gap:9px;flex-shrink:0}
-.article-content .hi-rvb-foot .rv-track{position:relative;flex:1;min-width:100px;height:4px;border-radius:2px;background:rgba(17,17,15,.12)}
-.article-content .hi-rvb-foot .rv-prog-thumb{position:absolute;top:0;left:0;height:100%;width:40%;background:var(--orange);border-radius:2px;transition:left .35s var(--ease),width .35s var(--ease)}
-.article-content .hi-rvb-foot .rv-navbtn{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;border:1px solid rgba(17,17,15,.22);background:var(--paper-card);color:var(--paper-ink)}
-.article-content .hi-rvb-foot .rv-navbtn:disabled{opacity:.35;cursor:default}
-.article-content .hi-rvb-foot .rv-navbtn:hover{border-color:var(--orange);color:var(--paper-orange)}
-.article-content .hi-rvb-foot .rv-navbtn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.article-content .hi-rvb-foot .rv-navbtn .hi-icon{width:17px;height:17px}
 @media (max-width:640px){
   .article-content .hi-rvb ul.rv-slider{gap:12px}
   .article-content .hi-rvb .rv-card,.article-content .hi-rvb .rv-card--photo{flex:0 0 86%;height:320px}
   .article-content .hi-rvb .rv-card--photo{flex-direction:column}
   .article-content .hi-rvb .rv-card--photo .rv-pc-media{flex:0 0 120px;width:100%;order:-1}
 }
+/* Chân slider gallery + [hi_reviews] chuyển sang .msl-foot */
+/* chân slider = .msl-foot của foundation (nút ‹ › trái, thanh tiến độ phải, nút 44px) = slider trang style/Artists:
+   thanh cam chạy liền từ mép trái, dài dần theo độ cuộn (bản rv cũ là 1 khúc trôi giữa vạch, nhìn đứt khúc; B.Long 17/12
+   "chỉnh thanh tiến độ như các page"). Chỉ đổi màu nền giấy. Băng .msl-row giữ đệm 2px như .rv-slider cũ để viền ô không bị cắt. */
+.article-content .hi-gallery--scroll .hi-gallery-track{padding:2px 2px 4px}
+.article-content .hi-gallery-foot .msl-nav,.article-content .hi-rvb-foot .msl-nav{display:flex;gap:9px;flex-shrink:0}
+.article-content .hi-gallery-foot .msl-track,.article-content .hi-rvb-foot .msl-track{background:rgba(17,17,15,.12)}
+.article-content .hi-gallery-foot .msl-track.dragging,.article-content .hi-rvb-foot .msl-track.dragging{background:rgba(17,17,15,.2)}
+.article-content .hi-gallery-foot .msl-navbtn,.article-content .hi-rvb-foot .msl-navbtn{padding:0;
+  border:1px solid rgba(17,17,15,.22);background:var(--paper-card);color:var(--paper-ink)}
+.article-content .hi-gallery-foot .msl-navbtn:hover,.article-content .hi-rvb-foot .msl-navbtn:hover{border-color:var(--orange);color:var(--paper-orange)}
+.article-content .hi-gallery-foot .msl-navbtn:focus-visible,.article-content .hi-rvb-foot .msl-navbtn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.article-content .hi-gallery-foot .msl-navbtn .hi-icon,.article-content .hi-rvb-foot .msl-navbtn .hi-icon{width:17px;height:17px}

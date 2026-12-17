@@ -138,6 +138,15 @@
 			return ['Big for this spot.', range + (alt.length ? ' Try the ' + alt.join(' or the ') + '.' : ' Plan it as a sleeve or a larger piece with your artist.')];
 		}
 
+		/* Mobile: chip 1 hàng lướt ngang (CSS). Kéo chip đang bật vào giữa hàng bằng scrollLeft của hàng,
+		   không scrollIntoView (sẽ cuộn cả trang lúc tải). Hàng vừa khít thì không làm gì. */
+		function showOn(row) {
+			var on = row.querySelector('[aria-pressed="true"]'), over = row.scrollWidth > row.clientWidth + 1;
+			row.classList.toggle('is-over', over);
+			if (!on || !over) { return; }
+			var x = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+			row.scrollLeft = Math.max(0, Math.min(x, row.scrollWidth - row.clientWidth));
+		}
 		function render() {
 			var wh = dims(), w = wh[0], h = wh[1], l = Math.max(w, h), v = verdict(l);
 			card.textContent = '';
@@ -153,6 +162,7 @@
 			draw(w, h);
 			spotBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-spot') === st.spot)); });
 			sizeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(!st.custom && +b.getAttribute('data-in') === st.n)); });
+			[].forEach.call(root.querySelectorAll('.szf-chips'), showOn);
 			var fits = (w <= PAGE[0] && h <= PAGE[1]) || (h <= PAGE[0] && w <= PAGE[1]);
 			pBtn.disabled = !fits;
 			pNote.textContent = fits ? 'Print at 100% (Actual size), cut it out, and tape it on the spot for a day.' : 'Too big for one sheet. Mark it on your skin with a tape measure instead.';
@@ -180,6 +190,7 @@
 			render();
 		}
 
+		window.addEventListener('resize', function () { [].forEach.call(root.querySelectorAll('.szf-chips'), showOn); });
 		spotBtns.forEach(function (b) { b.addEventListener('click', function () { st.spot = b.getAttribute('data-spot'); render(); }); });
 		sizeBtns.forEach(function (b) {
 			b.addEventListener('click', function () {

@@ -298,12 +298,12 @@ def sc_gallery(a, ctx):
         img = (f'<img width="{big[1]}" height="{big[2]}" src="{big[0]}" class="attachment-large size-large" alt="{esc(m["alt"])}"'
                + (f' srcset="{ss}"' if ss else '') + f' loading="lazy" decoding="async" sizes="(max-width: 640px) 84vw, {dsz}px" />')
         figs.append(f'<figure class="gallery-item"><a class="gallery-icon" href="{m["url"]}" data-lb="">{img}</a></figure>')
-    nav = (f'<div class="rv-foot hi-gallery-foot"><div class="rv-nav">'
-           f'<button class="rv-navbtn prev" type="button" aria-label="Previous photo"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-left"></use></svg></button>'
-           f'<button class="rv-navbtn next" type="button" aria-label="Next photo"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-right"></use></svg></button>'
-           '</div><div class="rv-track" aria-hidden="true"><span class="rv-prog-thumb"></span></div></div>')
-    return (f'<div id="gallery-{ctx["gallery"]}" class="gallery galleryid-0 gallery-columns-{cols} gallery-size-thumbnail hi-gallery hi-gallery--{layout} hi-gallery--scroll rv-slider-wrap" style="--cols:{cols};--per:{min(4, cols)}">'
-            f'<div class="hi-gallery-track rv-slider" tabindex="0" role="group" aria-label="Photo gallery">{"".join(figs)}</div>{nav}</div>')
+    nav = (f'<div class="msl-foot hi-gallery-foot"><div class="msl-nav">'
+           f'<button class="msl-navbtn prev" type="button" aria-label="Previous photo"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-left"></use></svg></button>'
+           f'<button class="msl-navbtn next" type="button" aria-label="Next photo"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-right"></use></svg></button>'
+           '</div><div class="msl-track" aria-hidden="true"><span class="msl-thumb"></span></div></div>')
+    return (f'<div id="gallery-{ctx["gallery"]}" class="gallery galleryid-0 gallery-columns-{cols} gallery-size-thumbnail hi-gallery hi-gallery--{layout} hi-gallery--scroll" style="--cols:{cols};--per:{min(4, cols)}">'
+            f'<div class="hi-gallery-track msl-row" tabindex="0" role="group" aria-label="Photo gallery">{"".join(figs)}</div>{nav}</div>')
 
 
 # [hi_size_finder]: chép theo theme inc/post-shortcodes.php hi_sc_size_finder() + hi_size_finder_data() (theme 0.3.192, 17/12/2026).
@@ -408,13 +408,13 @@ def sc_reviews(a, ctx, slug_dir):
                       f'<figure class="rv-pc-media"><a class="rv-pc-link" href="{m["url"]}" data-lb>{img}</a></figure></li>')
         else:
             cards += f'<li class="rv-card">{text}</li>'
-    nav = (f'<div class="rv-foot hi-rvb-foot"><div class="rv-nav">'
-           f'<button class="rv-navbtn prev" type="button" aria-label="Previous review"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-left"></use></svg></button>'
-           f'<button class="rv-navbtn next" type="button" aria-label="Next review"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-right"></use></svg></button>'
-           '</div><div class="rv-track" aria-hidden="true"><span class="rv-prog-thumb"></span></div></div>')
+    nav = (f'<div class="msl-foot hi-rvb-foot"><div class="msl-nav">'
+           f'<button class="msl-navbtn prev" type="button" aria-label="Previous review"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-left"></use></svg></button>'
+           f'<button class="msl-navbtn next" type="button" aria-label="Next review"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-right"></use></svg></button>'
+           '</div><div class="msl-track" aria-hidden="true"><span class="msl-thumb"></span></div></div>')
     sprite = '' if ctx.get('rv_sprite') else RV_SPRITE
     ctx['rv_sprite'] = True
-    return f'{sprite}<div class="hi-rvb rv-slider-wrap"><ul class="rv-slider" aria-label="Client reviews">{cards}</ul>{nav}</div>'
+    return f'{sprite}<div class="hi-rvb"><ul class="rv-slider msl-row" aria-label="Client reviews">{cards}</ul>{nav}</div>'
 
 
 def image_html(alt, ref, cap, ctx):

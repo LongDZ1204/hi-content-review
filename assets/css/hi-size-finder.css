@@ -50,14 +50,25 @@
 .article-content .szf .szf-print-note{flex:1 1 220px;font-size:.85rem;color:var(--paper-muted)}
 .article-content .szf .szf-note{margin-top:12px;font-size:.8rem;color:var(--paper-muted)}
 
-/* Mobile (B.Long 17/12 "dài quá, căn giữa phần chọn bộ phận"): bước + chip căn giữa, chip nhỏ để 8 vị trí và 9 size mỗi nhóm
-   gọn 2 hàng, hình thấp lại, thẻ kết quả size + bậc chung 1 hàng. Đo 375×812: khung 1261px → khoảng 1 màn hình. */
+/* Mobile (B.Long 17/12 "dài quá, căn giữa phần chọn bộ phận"): bước căn giữa, chip nhỏ, mỗi nhóm 1 hàng lướt ngang,
+   hình thấp lại, thẻ kết quả size + bậc chung 1 hàng. Đo 375×812: khung 1261px → khoảng 1 màn hình. */
 @media (max-width:720px){
   .hi-szf-js .article-content .szf{padding:16px 14px}
   .article-content .szf .szf-title{font-size:1.05rem;margin-bottom:10px;text-align:center}
   .article-content .szf .szf-step{justify-content:center;margin-bottom:6px;font-size:.9rem}
-  .article-content .szf .szf-chips{justify-content:center;gap:6px;margin-bottom:12px}
-  .article-content .szf .szf-chip{font-size:.82rem;min-height:34px;padding:5px 11px}
+  /* Chip 1 hàng lướt ngang (B.Long 17/12 "cho nằm 1 hàng thôi"): hàng tràn ra sát mép khung (bù padding 14px), mờ 14px ở 2 mép
+     khi còn tràn (.is-over do JS gắn) báo còn chip; vừa khít thì căn giữa nhờ margin auto ở chip đầu/cuối (justify-content:center sẽ cắt chip đầu khi tràn). */
+  .article-content .szf .szf-chips{flex-wrap:nowrap;justify-content:flex-start;gap:6px;margin:0 -14px 12px;padding:2px 14px;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .article-content .szf .szf-chips.is-over{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+  .article-content .szf .szf-chips::-webkit-scrollbar{display:none}
+  .article-content .szf .szf-chips > :first-child{margin-left:auto}
+  .article-content .szf .szf-chips > :last-child{margin-right:auto}
+  .article-content .szf .szf-chip{flex:0 0 auto;white-space:nowrap;font-size:.82rem;min-height:34px;padding:5px 11px}
+  /* 9 size vừa 1 hàng từ bề 360px trở lên (9×32 + 8×4 + 2×6 = 332px); hẹp hơn thì lướt như hàng vị trí */
+  .article-content .szf .szf-chips.szf-sizes{gap:4px;padding-left:6px;padding-right:6px}
+  .article-content .szf .szf-sizes .szf-chip{padding:5px 3px;min-width:32px}
   .article-content .szf .szf-exact{margin-bottom:12px;text-align:center}
   .article-content .szf .szf-wh{justify-content:center}
   .article-content .szf .szf-stage{grid-template-columns:1fr;gap:10px}
