@@ -5,7 +5,7 @@
     python3 tools/build.py --all       # dựng mọi bài có content.md + trang mục lục
 
 content.md = khối thông tin (giữa 2 dòng ---) + thân bài Markdown, viết như bản sẽ đăng WordPress:
-shortcode [hi_note] [hi_toggle] [hi_list] [hi_video] [hi_pain_map] [hi_size_finder] [gallery ids=… hi_layout=…], HTML có class (Read more).
+shortcode [hi_note] [hi_toggle] [hi_list] [hi_video] [hi_pain_map] [hi_size_finder] [hi_reviews ids=…] [gallery ids=… hi_layout=…], HTML có class (Read more).
 Xem README.md mục "Cú pháp content.md".
 
 HTML của từng khối chép theo code theme (inc/post-shortcodes.php, blog.php, content-tables.php).
@@ -13,7 +13,7 @@ HTML của từng khối chép theo code theme (inc/post-shortcodes.php, blog.ph
 Dòng nào không nhận ra thì DỪNG và báo số dòng, không đoán.
 """
 import html as H
-import hashlib, json, pathlib, re, subprocess, sys, time, unicodedata
+import hashlib, json, pathlib, re, subprocess, sys, time, unicodedata, zlib
 from urllib.parse import quote, urlparse, parse_qs
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -326,6 +326,8 @@ SZF_DATA = {
 SZF_HEAD = ('<link rel="stylesheet" id="hi-size-finder-css" href="{{ROOT}}assets/css/hi-size-finder.css?v={{V}}">\n'
             '<script id="hi-szf-pre-js">document.documentElement.classList.add(\'hi-szf-js\');setTimeout(function(){var s=document.querySelector(\'.szf\');'
             'if(s&&!s.classList.contains(\'is-ready\'))document.documentElement.classList.remove(\'hi-szf-js\');},8000);</script>')
+# CSS theme local chưa live (toggle H3, [hi_reviews]): nạp sau hi-full.css ở mọi trang; gỡ khối trong file khi live đã có.
+PENDING_CSS = '\n<link rel="stylesheet" id="hi-pending-css" href="{{ROOT}}assets/css/hi-pending.css?v={{V}}">'
 SZF_JS = '<script defer id="hi-size-finder-js-js" src="{{ROOT}}assets/js/hi-size-finder.js?v={{V}}"></script>'
 
 
@@ -362,6 +364,59 @@ def sc_size_finder(ctx):
             '</div>')
 
 
+# [hi_reviews ids="slug,…"]: chép theo theme inc/post-shortcodes.php hi_sc_reviews() + inc/blocks.php hi_review_card() (17/12/2026, chưa live).
+# Trên WP mỗi mục là 1 hi_testimonial; bản review đọc <slug>/reviews.json (khoá = slug, trường như ACF hi_review_*). Mục thiếu thì DỪNG.
+RV_SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ic-google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></symbol><symbol id="ic-fb" viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12c0-6.627-5.373-12-12-12S0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385C19.612 22.954 24 17.99 24 12z"/></symbol><symbol id="ic-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol></svg>'
+RV_COLORS = ('#6E5A43', '#5E4552', '#4A4F66', '#6E4A4A', '#3E5A57', '#455A60', '#4E5E45')
+MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+
+
+def sc_reviews(a, ctx, slug_dir):
+    keys = [x for x in re.split(r'[\s,]+', a.get('ids', '')) if x]
+    if not keys:
+        stop('[hi_reviews] thiếu ids="…"')
+    f = slug_dir / 'reviews.json'
+    data = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+    cards = ''
+    for k in dict.fromkeys(keys):
+        r = data.get(k)
+        if not r or not r.get('author') or not r.get('body'):
+            stop(f'[hi_reviews] không có "{k}" (đủ author + body) trong {slug_dir.name}/reviews.json')
+        ctx['rv'] = ctx.get('rv', 0) + 1
+        nid, fb, url = f'hi-rv-{ctx["rv"]}', r.get('source') == 'facebook', r.get('url', '')
+        y, mo, d = (int(x) for x in r['date'].split('-')) if r.get('date') else (0, 0, 0)
+        date = f'<time class="rv-date" datetime="{r["date"]}">{d} {MONTHS[mo - 1]} {y}</time>' if y else ''
+        n = max(1, min(5, int(r.get('rating') or 5)))
+        stars = '★' * (5 if fb else n) + '☆' * (0 if fb else 5 - n)
+        lab = 'Recommends Hyper Inkers' if fb else f'{n} out of 5'
+        ini = ''.join(w[0].upper() for w in r['author'].split()[:2])
+        col = RV_COLORS[zlib.crc32(r['author'].encode()) % len(RV_COLORS)]
+        top = (f'<span class="rv-av" style="background:{col}">{esc(ini)}</span><span class="rv-who"><span class="rv-name" id="{nid}">{esc(r["author"])}</span>'
+               f'<span class="rv-meta"><span class="rv-stars" role="img" aria-label="{lab}">{stars}</span>{date}</span></span>')
+        if url:
+            top += (f'<a class="rv-srclink" href="{esc(url)}" target="_blank" rel="noopener nofollow" aria-label="View {esc(r["author"])} review on {"Facebook" if fb else "Google"}">'
+                    f'<svg aria-hidden="true"><use href="#{"ic-fb" if fb else "ic-google"}"></use></svg></a>')
+        body = esc(re.sub(r'[ \t]*\n\s*', ' ', r['body'].strip()))
+        cite = f' cite="{esc(url)}"' if url else ''
+        text = (f'<figure class="rv-fig"><figcaption class="rv-top">{top}</figcaption><div class="rv-body-scroll" tabindex="0" role="group" aria-labelledby="{nid}">'
+                f'<blockquote class="rv-quote"{cite}><p class="rv-body">{body}</p></blockquote></div></figure>')
+        if r.get('photo'):
+            m = ctx['media'].get(str(r['photo']))
+            big = m['sizes'].get('large') or [m['url'], m['w'], m['h']]
+            img = f'<img decoding="async" src="{big[0]}" alt="{esc(m["alt"])}" loading="lazy" width="{big[1]}" height="{big[2]}">'
+            cards += (f'<li class="rv-card rv-card--photo"><div class="rv-pc-text">{text}</div>'
+                      f'<figure class="rv-pc-media"><a class="rv-pc-link" href="{m["url"]}" data-lb>{img}</a></figure></li>')
+        else:
+            cards += f'<li class="rv-card">{text}</li>'
+    nav = (f'<div class="rv-foot hi-rvb-foot"><div class="rv-nav">'
+           f'<button class="rv-navbtn prev" type="button" aria-label="Previous review"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-left"></use></svg></button>'
+           f'<button class="rv-navbtn next" type="button" aria-label="Next review"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-right"></use></svg></button>'
+           '</div><div class="rv-track" aria-hidden="true"><span class="rv-prog-thumb"></span></div></div>')
+    sprite = '' if ctx.get('rv_sprite') else RV_SPRITE
+    ctx['rv_sprite'] = True
+    return f'{sprite}<div class="hi-rvb rv-slider-wrap"><ul class="rv-slider" aria-label="Client reviews">{cards}</ul>{nav}</div>'
+
+
 def image_html(alt, ref, cap, ctx):
     m = ctx['media'].get(ref)
     alt = alt or m['alt']
@@ -381,7 +436,7 @@ def image_html(alt, ref, cap, ctx):
 
 # ---------------------------------------------------------------- khối Markdown
 BLOCK_SC = ('hi_toggle', 'hi_note', 'hi_list')
-SINGLE_SC = re.compile(r'^\[(hi_pain_map|hi_size_finder|hi_video|gallery|hi_team)\b([^\]]*)\]\s*$')
+SINGLE_SC = re.compile(r'^\[(hi_pain_map|hi_size_finder|hi_reviews|hi_video|gallery|hi_team)\b([^\]]*)\]\s*$')
 OPEN_SC = re.compile(r'^\[(hi_toggle|hi_note|hi_list)\b([^\]]*)\]')
 
 
@@ -435,6 +490,8 @@ def blocks(lines, ctx):
                 out.append(sc_pain_map(ctx))
             elif name == 'hi_size_finder':
                 out.append(sc_size_finder(ctx))
+            elif name == 'hi_reviews':
+                out.append(sc_reviews(a, ctx, ctx['dir']))
             elif name == 'hi_video':
                 out.append(sc_video(a, ctx))
             else:
@@ -668,7 +725,7 @@ def build(slug):
         if f.is_file():
             hsh.update(f.read_bytes())
     v = hsh.hexdigest()[:10]
-    ctx = {'root': '../', 'v': v, 'icons': f'../assets/_foundation/hi-icons.svg?v={v}', 'media': Media(d)}
+    ctx = {'dir': d, 'root': '../', 'v': v, 'icons': f'../assets/_foundation/hi-icons.svg?v={v}', 'media': Media(d)}
     lines = [(offset + k + 1, x) for k, x in enumerate(body.split('\n'))]
     try:
         content = blocks(lines, ctx)
@@ -693,7 +750,7 @@ def build(slug):
         'META': article_meta(meta), 'HERO': hero_html, 'CONTENT': content, 'TOC_SIDE': toc_side(items, ctx),
         'ENC_URL': quote(share_url, safe=''), 'ENC_TITLE': quote(meta['h1'], safe=''), 'ENC_IMG': quote(hero_url, safe=''),
         'PMAP_HEAD': (parts['pmap_head'] if ctx.get('pmap') else '') + (SZF_HEAD if ctx.get('szf') else ''),
-        'PMAP_JS': (parts['pmap_js'] if ctx.get('pmap') else '') + (SZF_JS if ctx.get('szf') else ''),
+        'PMAP_JS': (parts['pmap_js'] if ctx.get('pmap') else '') + (SZF_JS if ctx.get('szf') else '') + PENDING_CSS,
     }
     for k, val in fill.items():
         page = page.replace('{{' + k + '}}', val)

@@ -8,12 +8,13 @@ breadcrumb: Tattoo | https://hyperinkers.com/blog/tattoo > First Tattoo | https:
 written_by: Hyper Inkers Team
 reviewed_by: Minh
 updated: 2026-12-17
-hero: tattoo-size-chart-micro-to-large-hyper-inkers.webp
+hero: tattoo-size-chart-hyper-inkers.webp
 hero_alt: Four forearm tattoos by Hyper Inkers labeled micro, small, medium, and large to compare tattoo sizes.
 type: Blog
 ---
 <!-- Bản demo review. Nguồn: tasks/content/05-humanized/blog/humanized-tattoo-size.md (17/12/2026), chép nguyên chữ.
 title = title live; description = nháp ghép từ câu trong bài, chưa duyệt. Ảnh hero + ảnh "longest edge" là file local, chưa upload WP. -->
+
 
 **Tattoo size is the length of a design along its longest edge, measured in inches or centimeters, from micro pieces under 2 inches to large work past 6 inches.** Size controls detail and longevity, because ink spreads slightly under the skin and tight lines blur together. Size also shapes how a piece follows your body, tattoo cost, and how long you sit. What looks crisp on a phone screen can turn muddy on your wrist.
 <!-- [hỏi Minh sau] cơ chế mực lan nhẹ dưới da theo năm -->
@@ -73,6 +74,10 @@ Each range starts where the smaller one ends. A 4-inch design counts as medium, 
 **A palm size tattoo is 3 to 4 inches (7 to 10 cm) across, about the size of a palm.**
 
 Hands vary, which makes a palm-sized reference a starting point before your artist measures the design itself. Because the palm measure leaves out the fingers, a palm size tattoo runs smaller than a hand size tattoo measured across the whole hand. Simple flowers, small animals, and geometric or traditional pieces fit well here.
+
+![Palm size x-ray lily tattoo on the back of a hand by Hyper Inkers](palm-size-tattoo-x-ray-lily-back-of-hand-hyper-inkers.webp)
+*An x-ray lily on the back of a hand, with the bloom about the span of a palm.*
+<!-- [ẢNH: B.Long 17/12 "bổ sung 1 ảnh ở heading này, nằm trong tab". Tác phẩm Tai Hoa (roster), media gốc 16784, chưa dùng ở chỗ khác trong bài. File 800×600 webp 19 KB + logo ở 06-assets (_work/build_palm.py), chưa upload WP. hỏi Minh: bông hoa có đúng cỡ khoảng lòng bàn tay không] -->
 [/hi_toggle]
 
 ## Common Tattoo Sizes
@@ -235,10 +240,8 @@ A touch-up on small fine line work is normal upkeep. Hyper Inkers includes free 
 
 At Hyper Inkers, your artist draws every custom sketch for you first and adjusts the stencil on your spot until you approve the fit. Clients call out that guidance directly:
 
-<!-- [UI COMPONENT: REVIEW CARDS BLOG - KHÔNG render dạng bullet thô khi lên live. Code tiện ích UI card/slider review cho bài blog đồng bộ với block hi/reviews trên page (hiện sao + tên khách + trích dẫn; không gắn link ra Google). Nguồn 3 review Google verified của 3 nghệ sĩ roster hiện hành: Tai, Navei, Minh (data/reviews-2026-11/google-final.jsonl dòng 288, 108, 701).] -->
-- "My artist Tai was very helpful and knowledgeable when it came to the styling, size and placement for my piece." (natalie adame)
-- "She was honest about placement and color. I really appreciated her patience and understanding about my personalized design." (Miriam Marceline)
-- "He created a design from a concept that I tried to explain to him… Everything came out exactly how I had envisioned in my mind." (Matt Wimberley)
+[hi_reviews ids="rv-google-natalie-adame, rv-google-miriam-marceline, rv-google-matt-wimberley"]
+<!-- [UI COMPONENT: B.Long 17/12 "phần review cần code sẵn theme để demo, tương tự section review trên web, có link nofollow về review tương ứng". Thay 3 bullet trích dẫn cũ. Theme local: mã hi_reviews (inc/post-shortcodes.php) in hi_review_card() như block hi/reviews, link <a rel="noopener nofollow"> tới đúng review Google; chưa deploy. 3 review Google verified của Tai, Navei, Minh (data/reviews-2026-11/google-final.jsonl dòng 288, 108, 701). Trước khi đăng: nhập natalie adame + Miriam Marceline thành hi_testimonial (đợt 30/11 chưa chọn 2 review này), slug đúng như ids; Matt Wimberley đã có trong selection.jsonl đợt 30/11.] -->
 
 The studio is open late seven days a week. Once this tattoo size guide gives you a ballpark, you can book a free size consultation at the [best tattoo shop in San Antonio Texas](https://hyperinkers.com/) around your schedule.
 

@@ -1,0 +1,43 @@
+/* CSS theme local (theme/hyperinkers/assets/css/hi-wp.css) CHƯA lên live, chép cho bản review 17/12/2026.
+   build.py nạp file này sau hi-full.css ở mọi trang. Khi theme đã deploy và sync_from_live.py kéo hi-full.css mới: xoá khối tương ứng ở đây. */
+/* Tiêu đề toggle là H3 (FAQ, khối trong thân bài, How We Rate): nhỏ hơn H3 thân bài, cỡ câu hỏi FAQ trang dịch vụ (--fs-faq-sat, hi-ds.css).
+   B.Long 16/12/2026 "FAQ đang to quá" + 17/12 "toggle h3 cần chỉnh nhỏ lại". Bỏ luật cũ chỉ bắt H2 id tận cùng "FAQ":
+   bài tattoo size có id Tattoo_Size_FAQs nên trượt, toggle H3 ngoài FAQ cũng to bằng H3 thân bài. Thẻ vẫn là h3. */
+.article-content h3.hi-toggle-h{font-size:var(--fs-faq-sat);line-height:1.4}
+/* [hi_reviews] thẻ đánh giá trong bài blog (inc/post-shortcodes.php, B.Long 17/12/2026 "tương tự section review trên web").
+   Thẻ = markup block hi/reviews (hi_review_card) nên cấu trúc + cỡ chữ theo hi-components.css; ở đây chỉ: (1) gỡ luật thân bài
+   (ul lưới + chấm cam, blockquote hộp, img bo/margin, p cỡ thân bài), (2) thẻ nền tối như trang chủ đặt trên trang giấy,
+   (3) băng trượt: desktop 2 thẻ chữ một khung, thẻ có ảnh rộng hơn (ảnh bên phải như trang chủ); mobile 1 thẻ 86%, ảnh lên trên. */
+.article-content .hi-rvb{margin:24px 0 28px}
+.article-content .hi-rvb ul.rv-slider{display:flex;gap:16px;margin:0;padding:2px 2px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.article-content .hi-rvb ul.rv-slider::-webkit-scrollbar{display:none}
+.article-content .hi-rvb ul.rv-slider > li{margin:0;font-size:inherit;line-height:inherit}
+.article-content .hi-rvb ul.rv-slider > li::before{content:none}
+.article-content .hi-rvb .rv-card{flex:0 0 calc((100% - 16px) / 2);height:270px;padding:18px;background:#151412;border-color:#2B2925;color:#CFCFCF}
+.article-content .hi-rvb .rv-card--photo{padding:0}
+.article-content .hi-rvb .rv-card--photo{flex-basis:calc((100% - 16px) * .66)}
+.article-content .hi-rvb .rv-card--photo .rv-pc-media{flex:0 0 40%}
+.article-content .hi-rvb blockquote.rv-quote{margin:0;padding:0;border:0;background:none;box-shadow:none;font-style:normal;quotes:none}
+.article-content .hi-rvb blockquote.rv-quote::before,.article-content .hi-rvb blockquote.rv-quote::after{content:none}
+.article-content .hi-rvb p.rv-body{margin:0;font-size:14px;line-height:1.6;color:#CFCFCF}
+.article-content .hi-rvb .rv-name{color:#fff}
+.article-content .hi-rvb .rv-date{color:#9A958B}
+.article-content .hi-rvb figure{margin:0}
+.article-content .hi-rvb figcaption.rv-top{width:auto;max-width:none;margin:0 0 12px;padding:0;text-align:left;font-style:normal;font-size:inherit;color:inherit}
+.article-content .hi-rvb .rv-pc-media img{margin:0;border-radius:0;max-width:none}
+.article-content .hi-rvb .rv-srclink{background:rgba(255,255,255,.06);border-color:#3A3732;text-decoration:none}
+.article-content .hi-rvb .hi-rvb-foot{display:flex;align-items:center;gap:16px;margin-top:16px}
+.article-content .hi-rvb-foot .rv-nav{display:flex;gap:9px;flex-shrink:0}
+.article-content .hi-rvb-foot .rv-track{position:relative;flex:1;min-width:100px;height:4px;border-radius:2px;background:rgba(17,17,15,.12)}
+.article-content .hi-rvb-foot .rv-prog-thumb{position:absolute;top:0;left:0;height:100%;width:40%;background:var(--orange);border-radius:2px;transition:left .35s var(--ease),width .35s var(--ease)}
+.article-content .hi-rvb-foot .rv-navbtn{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;border:1px solid rgba(17,17,15,.22);background:var(--paper-card);color:var(--paper-ink)}
+.article-content .hi-rvb-foot .rv-navbtn:disabled{opacity:.35;cursor:default}
+.article-content .hi-rvb-foot .rv-navbtn:hover{border-color:var(--orange);color:var(--paper-orange)}
+.article-content .hi-rvb-foot .rv-navbtn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.article-content .hi-rvb-foot .rv-navbtn .hi-icon{width:17px;height:17px}
+@media (max-width:640px){
+  .article-content .hi-rvb ul.rv-slider{gap:12px}
+  .article-content .hi-rvb .rv-card,.article-content .hi-rvb .rv-card--photo{flex:0 0 86%;height:320px}
+  .article-content .hi-rvb .rv-card--photo{flex-direction:column}
+  .article-content .hi-rvb .rv-card--photo .rv-pc-media{flex:0 0 120px;width:100%;order:-1}
+}

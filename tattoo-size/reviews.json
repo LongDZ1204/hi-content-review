@@ -1,0 +1,28 @@
+{
+ "_note": "Dữ liệu [hi_reviews] cho bản review (build.py). Trên WP mỗi mục là 1 hi_testimonial cùng slug; nguồn data/reviews-2026-11/google-final.jsonl dòng 288, 108, 701 (Google verified, 3 nghệ sĩ roster Tai, Navei, Minh). Link Google dựng bằng scripts/reviews/build_import.py gurl().",
+ "rv-google-natalie-adame": {
+  "author": "natalie adame",
+  "source": "google",
+  "rating": 5,
+  "date": "2026-04-17",
+  "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25Wc2FUVTJMV3R0YlUxQk1sRmtSMmxzWDNaVGVuYxAB!2m1!1s0x0:0x9abc735a831665b5!3m1!1s2@1:CAIQACodChtycF9oOnVsaTU2LWttbU1BMlFkR2lsX3ZTenc%7C%7C",
+  "body": "This was an amazing experience! The staff were all so kind and welcoming during my time here. My artist Tai was very helpful and knowledgeable when it came to the styling, size and placement for my piece. He paid close attention to detail to ensure the tattoo came out perfect."
+ },
+ "rv-google-miriam-marceline": {
+  "author": "Miriam Marceline",
+  "source": "google",
+  "rating": 5,
+  "date": "2026-08-27",
+  "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pKeVJGcHVXRlo1YUVNdGFVZElWbmx4ZEdJeGRFRRAB!2m1!1s0x0:0x9abc735a831665b5!3m1!1s2@1:CAIQACodChtycF9oOjJyRFpuWFZ5aEMtaUdIVnlxdGIxdEE%7C%7C",
+  "body": "Navei is an amazing tattoo artist!\nShe listened to my dreams and made it happen! She was honest about placement and color. I really appreciated her patience and understanding about my personalized design.\n\nIt’s a cozy environment with good music. I didn’t feel pressured or rushed. Everyone I met was kind.\nHighly recommend."
+ },
+ "rv-google-matt-wimberley": {
+  "author": "Matt Wimberley",
+  "source": "google",
+  "rating": 5,
+  "date": "2025-05-20",
+  "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VPank3N3Zkb3ZDNWRBEAE!2m1!1s0x0:0x9abc735a831665b5!3m1!1s2@1:CIHM0ogKEOjy77vdovC5dA%7C%7C",
+  "body": "If I could give 10 Stars , I would . I am not quite sure I can put into words the incredible experience I had with Hyper Inkers . Minh is truly a master . He is the epitome of professionalism . He is truly a master of his craft . I can from out of town and called Minh 2 days before I came in . He created a design from a concept that I tried to explain to him . This is my first big piece , so I was very apprehensive and nervous going into it . Thank God for Minh and his TEAM . Everything came out exactly how I had envisioned in my mind . 10 Stars . I will be coming back",
+  "photo": 16538
+ }
+}

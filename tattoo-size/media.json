@@ -1309,5 +1309,54 @@
     600
    ]
   }
+ },
+ "16538": {
+  "id": 16538,
+  "url": "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo.webp",
+  "alt": "Black and grey realism forearm tattoo of a lighthouse and a ship on rough sea",
+  "w": 700,
+  "h": 1244,
+  "sizes": {
+   "medium": [
+    "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo-169x300.webp",
+    169,
+    300
+   ],
+   "large": [
+    "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo-576x1024.webp",
+    576,
+    1024
+   ],
+   "thumbnail": [
+    "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo-150x150.webp",
+    150,
+    150
+   ],
+   "hi-hero": [
+    "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo-700x1080.webp",
+    700,
+    1080
+   ],
+   "hi-card": [
+    "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo-700x600.webp",
+    700,
+    600
+   ],
+   "hi-portrait": [
+    "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo-700x1008.webp",
+    700,
+    1008
+   ],
+   "hi-grid": [
+    "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo-480x853.webp",
+    480,
+    853
+   ],
+   "full": [
+    "https://hyperinkers.com/wp-content/uploads/2026/11/hyper-inkers-client-review-photo-black-and-grey-realism-lighthouse-ship-forearm-tattoo.webp",
+    700,
+    1244
+   ]
+  }
  }
 }

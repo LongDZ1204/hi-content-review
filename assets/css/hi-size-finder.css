@@ -50,11 +50,29 @@
 .article-content .szf .szf-print-note{flex:1 1 220px;font-size:.85rem;color:var(--paper-muted)}
 .article-content .szf .szf-note{margin-top:12px;font-size:.8rem;color:var(--paper-muted)}
 
+/* Mobile (B.Long 17/12 "dài quá, căn giữa phần chọn bộ phận"): bước + chip căn giữa, chip nhỏ để 8 vị trí và 9 size mỗi nhóm
+   gọn 2 hàng, hình thấp lại, thẻ kết quả size + bậc chung 1 hàng. Đo 375×812: khung 1261px → khoảng 1 màn hình. */
 @media (max-width:720px){
-  .hi-szf-js .article-content .szf{padding:16px}
-  .article-content .szf .szf-stage{grid-template-columns:1fr}
-  .article-content .szf .szf-card{position:static;min-height:0}
-  .article-content .szf .szf-svg{height:clamp(260px,44vh,380px)}
+  .hi-szf-js .article-content .szf{padding:16px 14px}
+  .article-content .szf .szf-title{font-size:1.05rem;margin-bottom:10px;text-align:center}
+  .article-content .szf .szf-step{justify-content:center;margin-bottom:6px;font-size:.9rem}
+  .article-content .szf .szf-chips{justify-content:center;gap:6px;margin-bottom:12px}
+  .article-content .szf .szf-chip{font-size:.82rem;min-height:34px;padding:5px 11px}
+  .article-content .szf .szf-exact{margin-bottom:12px;text-align:center}
+  .article-content .szf .szf-wh{justify-content:center}
+  .article-content .szf .szf-stage{grid-template-columns:1fr;gap:10px}
+  .article-content .szf .szf-fig{padding:8px}
+  .article-content .szf .szf-svg{height:clamp(210px,30vh,250px)}
+  .article-content .szf .szf-card{position:static;min-height:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px}
+  .article-content .szf .szf-card p{margin:0}
+  .article-content .szf .szf-size{font-size:1.25rem}
+  .article-content .szf .szf-verdict,.article-content .szf .szf-hint{flex-basis:100%}
+  .article-content .szf .szf-hint{font-size:.8rem}
+  .article-content .szf .szf-actions{justify-content:center;gap:8px;margin-top:12px;text-align:center}
+  .article-content .szf .szf-print{min-height:40px;padding:8px 18px;font-size:.9rem}
+  .article-content .szf .szf-print-note{flex-basis:100%;font-size:.78rem}
+  .article-content .szf .szf-print-note:empty{display:none}
+  .article-content .szf .szf-note{margin-top:8px;font-size:.75rem;text-align:center}
 }
 
 /* Tờ in đúng kích thước: chỉ có khi bấm nút (JS thêm html.szf-printing + .szf-sheet cuối body). CSS inch = inch thật khi in 100%. */
