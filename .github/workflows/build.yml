@@ -1,0 +1,41 @@
+# Tự dựng trang review khi có người push content.md (team content không cần cài Python).
+# Lỗi cú pháp → job đỏ, xem log bước "Build" để biết dòng nào sai.
+name: Build review pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*/content.md'
+      - '_template/**'
+      - 'tools/build.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-review
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: python3 tools/build.py --all
+      - name: Commit HTML
+        run: |
+          git config user.name "review-build[bot]"
+          git config user.email "review-build[bot]@users.noreply.github.com"
+          git add -A -- '*/index.html' '*/media.json' index.html
+          if git diff --cached --quiet; then
+            echo "Không có gì đổi"
+          else
+            git commit -m "build: dựng lại trang review"
+            git push
+          fi
