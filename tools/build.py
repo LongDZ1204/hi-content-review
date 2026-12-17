@@ -374,7 +374,7 @@ def image_html(alt, ref, cap, ctx):
            + (f' srcset="{ss}" sizes="(max-width: {m["w"]}px) 100vw, {m["w"]}px"' if ss else '') + f' data-lb data-lb-src="{m["url"]}" />')
     if not cap:
         return f'<p>{img}</p>'
-    aid = m['id'] or f'x{abs(hash(m["url"])) % 10**6}'
+    aid = m['id'] or f'x{int(hashlib.md5(m["url"].encode()).hexdigest(), 16) % 10**6}'  # tất định (hash() đổi theo phiên → bot commit thừa)
     return (f'<figure id="attachment_{aid}" aria-describedby="caption-attachment-{aid}" style="width: 800px" class="wp-caption aligncenter">'
             f'{img}<figcaption id="caption-attachment-{aid}" class="wp-caption-text">{cap}</figcaption></figure>')
 
