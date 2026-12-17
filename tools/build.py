@@ -5,7 +5,7 @@
     python3 tools/build.py --all       # dựng mọi bài có content.md + trang mục lục
 
 content.md = khối thông tin (giữa 2 dòng ---) + thân bài Markdown, viết như bản sẽ đăng WordPress:
-shortcode [hi_note] [hi_toggle] [hi_list] [hi_video] [hi_pain_map] [gallery ids=…], HTML có class (Read more).
+shortcode [hi_note] [hi_toggle] [hi_list] [hi_video] [hi_pain_map] [hi_size_finder] [gallery ids=… hi_layout=…], HTML có class (Read more).
 Xem README.md mục "Cú pháp content.md".
 
 HTML của từng khối chép theo code theme (inc/post-shortcodes.php, blog.php, content-tables.php).
@@ -282,21 +282,84 @@ def sc_gallery(a, ctx):
     if not ids:
         stop('[gallery] thiếu ids="…"')
     cols = int(a.get('columns', '3') or 3)
+    # hi_layout như theme (inc/post-media.php): grid | mosaic | slider; mosaic = ảnh đầu ô lớn, sizes theo cột 768px
+    layout = (a.get('hi_layout') or 'grid').lower()
+    layout = layout if layout in ('grid', 'mosaic', 'slider') else 'grid'
     ctx['gallery'] = ctx.get('gallery', 0) + 1
     figs = []
-    for i in ids:
+    for k, i in enumerate(ids):
+        if layout == 'mosaic':
+            dsz = round(768 * 1.6 / 2.6) if k == 0 else round(768 / 2.6)
+        else:
+            dsz = round(768 / (min(4, cols) if layout == 'slider' else cols))
         m = ctx['media'].get(i)
         big = m['sizes'].get('large') or [m['url'], m['w'], m['h']]
         ss = srcset(m, big[1], big[2])
         img = (f'<img width="{big[1]}" height="{big[2]}" src="{big[0]}" class="attachment-large size-large" alt="{esc(m["alt"])}"'
-               + (f' srcset="{ss}"' if ss else '') + ' loading="lazy" decoding="async" sizes="(max-width: 640px) 84vw, 256px" />')
+               + (f' srcset="{ss}"' if ss else '') + f' loading="lazy" decoding="async" sizes="(max-width: 640px) 84vw, {dsz}px" />')
         figs.append(f'<figure class="gallery-item"><a class="gallery-icon" href="{m["url"]}" data-lb="">{img}</a></figure>')
     nav = (f'<div class="rv-foot hi-gallery-foot"><div class="rv-nav">'
            f'<button class="rv-navbtn prev" type="button" aria-label="Previous photo"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-left"></use></svg></button>'
            f'<button class="rv-navbtn next" type="button" aria-label="Next photo"><svg class="hi-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="{ctx["icons"]}#hi-icon-chevron-right"></use></svg></button>'
            '</div><div class="rv-track" aria-hidden="true"><span class="rv-prog-thumb"></span></div></div>')
-    return (f'<div id="gallery-{ctx["gallery"]}" class="gallery galleryid-0 gallery-columns-{cols} gallery-size-thumbnail hi-gallery hi-gallery--grid hi-gallery--scroll rv-slider-wrap" style="--cols:{cols};--per:{cols}">'
+    return (f'<div id="gallery-{ctx["gallery"]}" class="gallery galleryid-0 gallery-columns-{cols} gallery-size-thumbnail hi-gallery hi-gallery--{layout} hi-gallery--scroll rv-slider-wrap" style="--cols:{cols};--per:{min(4, cols)}">'
             f'<div class="hi-gallery-track rv-slider" tabindex="0" role="group" aria-label="Photo gallery">{"".join(figs)}</div>{nav}</div>')
+
+
+# [hi_size_finder]: chép theo theme inc/post-shortcodes.php hi_sc_size_finder() + hi_size_finder_data() (theme 0.3.192, 17/12/2026).
+# Theme chưa lên live nên CSS/JS/ảnh chép tay vào assets/ (css/hi-size-finder.css, js/hi-size-finder.js, img/size-finder/);
+# sync_from_live.py không đụng các file này. Sửa số ở theme thì sửa cả SZF_DATA.
+SZF_DATA = {
+    'bands': [{'max': 2, 'name': 'Micro'}, {'max': 4, 'name': 'Small'}, {'max': 6, 'name': 'Medium'},
+              {'max': 10, 'name': 'Large'}, {'max': 0, 'name': 'Extra large'}],
+    'spots': [{'key': 'wrist', 'label': 'Wrist', 'min': 1, 'max': 3},
+              {'key': 'forearm', 'label': 'Forearm', 'min': 3, 'max': 7, 'panel': [8, 12]},
+              {'key': 'upper-arm', 'label': 'Upper arm', 'min': 4, 'max': 6},
+              {'key': 'chest', 'label': 'Chest', 'min': 6, 'max': 10, 'panel': [12, 15]},
+              {'key': 'ribs', 'label': 'Ribs', 'noun': 'Rib', 'min': 4, 'max': 8},
+              {'key': 'back', 'label': 'Back', 'min': 8, 'max': 12},
+              {'key': 'thigh', 'label': 'Thigh', 'min': 6, 'max': 12},
+              {'key': 'calf', 'label': 'Calf', 'min': 4, 'max': 8}],
+    'chips': [1, 2, 3, 4, 5, 6, 8, 10, 12],
+    'start': {'spot': 'forearm', 'size': 4},
+}
+SZF_HEAD = ('<link rel="stylesheet" id="hi-size-finder-css" href="{{ROOT}}assets/css/hi-size-finder.css?v={{V}}">\n'
+            '<script id="hi-szf-pre-js">document.documentElement.classList.add(\'hi-szf-js\');setTimeout(function(){var s=document.querySelector(\'.szf\');'
+            'if(s&&!s.classList.contains(\'is-ready\'))document.documentElement.classList.remove(\'hi-szf-js\');},8000);</script>')
+SZF_JS = '<script defer id="hi-size-finder-js-js" src="{{ROOT}}assets/js/hi-size-finder.js?v={{V}}"></script>'
+
+
+def sc_size_finder(ctx):
+    if ctx.get('szf'):
+        return ''  # theme chỉ in 1 lần mỗi trang
+    ctx['szf'] = True
+    d = dict(SZF_DATA, img={f: f'{ctx["root"]}assets/img/size-finder/{f}.webp?v={ctx["v"]}'
+                            for f in ('arm', 'leg', 'leg-back', 'torso-front', 'torso-back')})
+    st = d['start']
+    spots = ''.join(f'<button type="button" class="szf-chip" data-spot="{s["key"]}" aria-pressed="{"true" if s["key"] == st["spot"] else "false"}">{esc(s["label"])}</button>' for s in d['spots'])
+    chips = ''.join(f'<button type="button" class="szf-chip" data-in="{n}" aria-pressed="{"true" if n == st["size"] else "false"}">{n}&Prime;</button>' for n in d['chips'])
+    return (f'<div class="szf" data-size-finder="{esc(json.dumps(d, separators=(",", ":")))}">'
+            '<p class="szf-title">See the size on your body</p>'
+            '<div class="szf-controls">'
+            '<p class="szf-step"><span class="szf-num">1</span>Pick a spot</p>'
+            f'<div class="szf-chips szf-spots" role="group" aria-label="Pick a spot">{spots}</div>'
+            '<p class="szf-step"><span class="szf-num">2</span>Pick a size <span class="szf-sub">(longest edge)</span></p>'
+            f'<div class="szf-chips szf-sizes" role="group" aria-label="Pick a size in inches">{chips}</div>'
+            '<details class="szf-exact"><summary>Know the exact width and height?</summary>'
+            '<div class="szf-wh">'
+            '<label class="szf-field"><span>Width</span><input type="number" class="szf-w" inputmode="decimal" min="0.25" max="30" step="0.25"></label>'
+            '<span class="szf-x" aria-hidden="true">&times;</span>'
+            '<label class="szf-field"><span>Height</span><input type="number" class="szf-h" inputmode="decimal" min="0.25" max="30" step="0.25"></label>'
+            '<div class="szf-unit" role="group" aria-label="Units"><button type="button" data-unit="in" aria-pressed="true">in</button><button type="button" data-unit="cm" aria-pressed="false">cm</button></div>'
+            '</div></details>'
+            '</div>'
+            '<div class="szf-stage">'
+            '<figure class="szf-fig"><div class="szf-svg"></div></figure>'
+            '<div class="szf-card" aria-live="polite"></div>'
+            '</div>'
+            '<div class="szf-actions"><button type="button" class="szf-print">Print at actual size</button><p class="szf-print-note"></p></div>'
+            '<p class="szf-note">Body outlines are average adult proportions. Measure your own spot before you book.</p>'
+            '</div>')
 
 
 def image_html(alt, ref, cap, ctx):
@@ -318,7 +381,7 @@ def image_html(alt, ref, cap, ctx):
 
 # ---------------------------------------------------------------- khối Markdown
 BLOCK_SC = ('hi_toggle', 'hi_note', 'hi_list')
-SINGLE_SC = re.compile(r'^\[(hi_pain_map|hi_video|gallery|hi_team)\b([^\]]*)\]\s*$')
+SINGLE_SC = re.compile(r'^\[(hi_pain_map|hi_size_finder|hi_video|gallery|hi_team)\b([^\]]*)\]\s*$')
 OPEN_SC = re.compile(r'^\[(hi_toggle|hi_note|hi_list)\b([^\]]*)\]')
 
 
@@ -370,6 +433,8 @@ def blocks(lines, ctx):
                 stop(f'dòng {no}: [hi_team] cần dữ liệu hồ sơ nghệ sĩ trên web, bản review chưa hỗ trợ — bỏ dòng này hoặc hỏi B.Long')
             if name == 'hi_pain_map':
                 out.append(sc_pain_map(ctx))
+            elif name == 'hi_size_finder':
+                out.append(sc_size_finder(ctx))
             elif name == 'hi_video':
                 out.append(sc_video(a, ctx))
             else:
@@ -627,7 +692,8 @@ def build(slug):
         'CANONICAL': esc(share_url), 'BREADCRUMB': breadcrumb(meta), 'H1': esc(meta['h1']),
         'META': article_meta(meta), 'HERO': hero_html, 'CONTENT': content, 'TOC_SIDE': toc_side(items, ctx),
         'ENC_URL': quote(share_url, safe=''), 'ENC_TITLE': quote(meta['h1'], safe=''), 'ENC_IMG': quote(hero_url, safe=''),
-        'PMAP_HEAD': parts['pmap_head'] if ctx.get('pmap') else '', 'PMAP_JS': parts['pmap_js'] if ctx.get('pmap') else '',
+        'PMAP_HEAD': (parts['pmap_head'] if ctx.get('pmap') else '') + (SZF_HEAD if ctx.get('szf') else ''),
+        'PMAP_JS': (parts['pmap_js'] if ctx.get('pmap') else '') + (SZF_JS if ctx.get('szf') else ''),
     }
     for k, val in fill.items():
         page = page.replace('{{' + k + '}}', val)

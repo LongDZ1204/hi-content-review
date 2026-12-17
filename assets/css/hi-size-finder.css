@@ -1,0 +1,71 @@
+/* Thử size trên cơ thể ([hi_size_finder], inc/post-shortcodes.php; B.Long 17/12/2026). Nạp trong <head> bởi hi_size_finder_style().
+   Cùng bộ khung với pain map (hi-pain-map.css): card viền --paper-line bo 14px, chip tròn 999px, chip bật nền --paper-orange,
+   hình trên nền #E4E1D5, thẻ kết quả nền --paper-soft. Khung chỉ hiện khi html có class hi-szf-js (script trong <head>);
+   tắt JS thì ẩn, bảng chart ngay trên vẫn đủ. Selector mở bằng ".article-content .szf" để thắng luật p/button/input của theme. */
+.szf{display:none}
+.hi-szf-js .article-content .szf{display:block;margin:28px 0;padding:22px;border:1px solid var(--paper-line);border-radius:14px;background:var(--paper-card,#fff)}
+.article-content .szf p{margin:0}
+.article-content .szf .szf-title{font-family:var(--sub,inherit);font-weight:700;font-size:1.2rem;color:var(--paper-ink);margin-bottom:14px}
+
+/* Bước 1–2: chip vị trí + chip size */
+.article-content .szf .szf-step{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:700;font-size:.95rem;color:var(--paper-ink)}
+.article-content .szf .szf-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--paper-ink);color:#fff;font-size:.75rem}
+.article-content .szf .szf-sub{font-weight:400;color:var(--paper-muted)}
+.article-content .szf .szf-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.article-content .szf .szf-chip,.article-content .szf .szf-unit button{font:inherit;font-size:.9rem;min-height:40px;padding:7px 14px;border:1px solid var(--paper-line);border-radius:999px;background:var(--paper-page,#fff);color:var(--paper-body);cursor:pointer}
+.article-content .szf .szf-chip[aria-pressed="true"],.article-content .szf .szf-unit button[aria-pressed="true"]{background:var(--paper-orange,var(--orange));border-color:var(--paper-orange,var(--orange));color:#fff}
+.article-content .szf button:focus-visible,.article-content .szf input:focus-visible,.article-content .szf summary:focus-visible{outline:2px solid var(--paper-orange,var(--orange));outline-offset:2px}
+
+/* Kích thước chính xác: gập, mở khi người đọc đã có số rộng × cao từ thợ */
+.article-content .szf .szf-exact{margin:0 0 16px}
+.article-content .szf .szf-exact > summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--paper-ink);text-decoration:underline;text-underline-offset:3px;list-style:none}
+.article-content .szf .szf-exact > summary::-webkit-details-marker{display:none}
+.article-content .szf .szf-wh{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:10px}
+.article-content .szf .szf-field{display:grid;gap:4px;margin:0;font-size:.85rem;color:var(--paper-muted)}
+.article-content .szf .szf-field input{width:92px;min-height:44px;font:inherit;font-size:1rem;padding:8px 10px;border:1px solid var(--paper-line);border-radius:10px;background:var(--paper-page,#fff);color:var(--paper-ink)}
+.article-content .szf .szf-x{padding-bottom:12px;color:var(--paper-muted)}
+.article-content .szf .szf-unit{display:inline-flex}
+.article-content .szf .szf-unit button{min-width:52px;border-radius:0}
+.article-content .szf .szf-unit button:first-child{border-radius:999px 0 0 999px}
+.article-content .szf .szf-unit button:last-child{border-radius:0 999px 999px 0;border-left:0}
+
+/* Hình + thẻ: hình bên trái, thẻ bên phải ghim mép trên (như pain map) */
+.article-content .szf .szf-stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+.article-content .szf .szf-fig{margin:0;padding:12px;border-radius:12px;background:#E4E1D5}
+.article-content .szf .szf-svg{height:clamp(300px,48vh,440px)}
+.article-content .szf .szf-svg svg{display:block;width:100%;height:100%;font-family:inherit}
+.article-content .szf .szf-card{position:sticky;top:96px;padding:18px;border-radius:12px;background:var(--paper-soft);min-height:180px}
+.article-content .szf .szf-card p{margin:0 0 10px}
+.article-content .szf .szf-size{font-weight:700;font-size:1.6rem;line-height:1.2;color:var(--paper-ink)}
+.article-content .szf .szf-alt{font-weight:400;font-size:1rem;color:var(--paper-muted)}
+.article-content .szf .szf-band{display:inline-block;padding:2px 10px;border-radius:6px;background:var(--paper-ink);color:#fff;font-weight:700;font-size:.85rem}
+.article-content .szf .szf-verdict b{color:var(--paper-ink)}
+.article-content .szf .szf-hint{font-size:.88rem;color:var(--paper-muted)}
+
+/* Nút in + ghi chú */
+.article-content .szf .szf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.article-content .szf .szf-print{font:inherit;font-weight:700;min-height:44px;padding:10px 20px;border:2px solid var(--paper-ink);border-radius:999px;background:transparent;color:var(--paper-ink);cursor:pointer}
+.article-content .szf .szf-print:hover{background:var(--paper-ink);color:#fff}
+.article-content .szf .szf-print[disabled]{opacity:.45;cursor:not-allowed;background:transparent;color:var(--paper-ink)}
+.article-content .szf .szf-print-note{flex:1 1 220px;font-size:.85rem;color:var(--paper-muted)}
+.article-content .szf .szf-note{margin-top:12px;font-size:.8rem;color:var(--paper-muted)}
+
+@media (max-width:720px){
+  .hi-szf-js .article-content .szf{padding:16px}
+  .article-content .szf .szf-stage{grid-template-columns:1fr}
+  .article-content .szf .szf-card{position:static;min-height:0}
+  .article-content .szf .szf-svg{height:clamp(260px,44vh,380px)}
+}
+
+/* Tờ in đúng kích thước: chỉ có khi bấm nút (JS thêm html.szf-printing + .szf-sheet cuối body). CSS inch = inch thật khi in 100%. */
+.szf-sheet{display:none}
+@media print{
+  html.szf-printing body > :not(.szf-sheet){display:none!important}
+  html.szf-printing .szf-sheet{display:block;font:12pt/1.4 Arial,sans-serif;color:#000}
+  .szf-sheet h1{font-size:14pt;margin:0 0 4pt}
+  .szf-sheet p{margin:0 0 6pt}
+  .szf-sheet .szf-box{box-sizing:border-box;border:1.5pt dashed #000;margin:10pt 0;display:flex;align-items:center;justify-content:center;font-size:10pt}
+  .szf-sheet .szf-check{margin-top:8pt;font-size:9pt}
+  .szf-sheet .szf-inch{width:1in;border-top:1.5pt solid #000;padding-top:2pt;white-space:nowrap}
+  @page{margin:.5in}
+}
