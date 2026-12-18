@@ -329,7 +329,7 @@ Three steps turn a pain scale score into a real plan:
 
 
 [hi_toggle title="What Is Tattoo Pain Comparable To?" heading="h3"]
-**Tattoo pain is comparable to a bad sunburn being scratched.** Clients who've had waxing or a dental cleaning rank a forearm piece below both and a rib piece above them.
+**Tattoo pain is comparable to a bad sunburn being scratched.** Clients who've had waxing or a dental cleaning rank a forearm piece below both and a rib piece above them. Each pass can sting like a shot, but a shot is over in a second, while a tattoo repeats that sting across the whole session.
 [/hi_toggle]
 [hi_toggle title="Do Tattoos Hurt More Than Piercings?" heading="h3"]
 **Piercings hurt more at their peak, and tattoos hurt for far longer.** A piercing's over in a second or two, while a tattoo holds its pain for an hour or more, and that duration is the part most people struggle with.
